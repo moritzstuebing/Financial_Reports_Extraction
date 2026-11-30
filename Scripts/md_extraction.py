@@ -1,5 +1,6 @@
 import pymupdf
 from pathlib import Path
+import pymupdf4llm
 
 
 # Make sure to always save the reports to the Reports folder
@@ -10,7 +11,7 @@ assert isinstance(report_name, str)
 
 report = reports_path / report_name
 
-doc = pymupdf.open(report)
-md_text = doc.to_markdown()
+
+md_text = pymupdf4llm.to_markdown(str(report))
 
 (reports_path / "output.md").write_text(md_text, encoding="utf-8")
